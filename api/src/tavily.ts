@@ -1,17 +1,13 @@
-import { existsSync, readFileSync } from "node:fs";
 import type { Source } from "./types.ts";
-const credential = new URL("../.tavily-key", import.meta.url);
-const key = existsSync(credential)
-  ? readFileSync(credential, "utf8").trim()
-  : "";
-export const hasSearchKey = Boolean(key);
+const getKey = () => process.env.TAVILY_API_KEY?.trim() || "";
+export const hasSearchKey = () => Boolean(getKey());
 type Hit = { title: string; url: string; content: string };
 async function request(endpoint: string, body: object, signal: AbortSignal) {
   const res = await fetch("https://api.tavily.com/" + endpoint, {
     method: "POST",
     signal: AbortSignal.any([signal, AbortSignal.timeout(35000)]),
     headers: {
-      Authorization: "Bearer " + key,
+      Authorization: "Bearer " + getKey(),
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),

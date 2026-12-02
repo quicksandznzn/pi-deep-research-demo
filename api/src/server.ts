@@ -8,7 +8,7 @@ const runs = new Runs("data/research.sqlite", research);
 api(runs, () =>
   [
     !process.env.OPENAI_API_KEY?.trim() && "OPENAI_API_KEY in api/.env",
-    !hasSearchKey && "the Tavily key in api/.tavily-key",
+    !hasSearchKey() && "TAVILY_API_KEY in api/.env",
   ].filter((item): item is string => typeof item === "string"),
 ).listen(4318, "127.0.0.1", () =>
   console.log("Research API http://127.0.0.1:4318"),

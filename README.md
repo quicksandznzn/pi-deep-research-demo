@@ -12,12 +12,11 @@ pnpm install --frozen-lockfile
 cp -n api/.env.example api/.env
 ```
 
-Set the model credentials in `api/.env`:
+Set the credentials in `api/.env`:
 - `OPENAI_API_KEY` authenticates requests to the configured endpoint.
 - `OPENAI_MODEL` selects the model ID. The default is `gpt-4.1-mini`.
 - `OPENAI_BASE_URL` is the API root, including the version path. The default is `https://api.openai.com/v1`. For Agent Harness, enter its gateway URL and model ID in the same fields.
-
-Save the Tavily key as a single line in `api/.tavily-key`. This local file is excluded from version control. Restrict its permissions with `chmod 600 api/.tavily-key`.
+- `TAVILY_API_KEY` authenticates web search and page extraction requests to Tavily.
 
 ```sh
 pnpm dev
