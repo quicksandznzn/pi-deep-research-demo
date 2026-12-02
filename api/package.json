@@ -1,0 +1,20 @@
+{
+  "name": "research-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx src/server.ts",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.7.0",
+    "@earendil-works/pi-ai": "1.7.0",
+    "typebox": "^1.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4",
+    "@types/node": "^22",
+    "typescript": "^5"
+  }
+}
